@@ -1,147 +1,187 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<title>Acceso privado</title>
-
+<!--
+  CÓMO PERSONALIZAR
+  Busca los textos marcados con "EDITA:" y cámbialos por los tuyos.
+  Los comentarios como este no se ven en la página.
+-->
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@300;400&display=swap');
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: "Segoe UI", sans-serif;
+/* EDITA: cambia estos colores si quieres otro estilo (accent = color principal) */
+#pp{
+  --bg:#fdf3f0;--card:#fffaf8;--ink:#4a2c2f;--muted:#8a6a6c;--accent:#c9566b;--accent2:#e8a1ad;--line:#f0d5d3;
+  background:var(--bg);color:var(--ink);
+  font-family:'Lato',Georgia,sans-serif;font-weight:300;line-height:1.75;
+  font-size:clamp(16px,4.2vw,18px);
+  width:100vw;position:relative;left:50%;margin-left:-50vw;
+  box-sizing:border-box;overflow:hidden;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
+#pp *{box-sizing:border-box}
+#pp h1,#pp h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.25;margin:0 0 .6em;padding:0;color:inherit;overflow-wrap:break-word}
+#pp p{margin:0 0 1em;color:inherit;font-size:inherit;overflow-wrap:break-word}
 
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background: linear-gradient(135deg, #141e30, #243b55);
+/* Portada */
+#pp .pp-hero{min-height:85vh;min-height:85svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5rem 1.25rem}
+#pp .pp-heart{font-size:2.6rem;animation:pp-beat 1.8s infinite;color:var(--accent)}
+@keyframes pp-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+#pp h1{font-size:clamp(1.9rem,9vw,3.4rem);font-style:italic}
+#pp .pp-hero p{color:var(--muted);max-width:28ch}
+#pp .pp-down{display:inline-block;margin-top:1.2rem;padding:.8rem 1.2rem;color:var(--accent);text-decoration:none;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* Secciones */
+#pp section{max-width:620px;margin:0 auto;padding:2.2rem 1.25rem}
+#pp .pp-reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
+#pp .pp-reveal.pp-on{opacity:1;transform:none}
+#pp h2{font-size:clamp(1.4rem,6vw,1.7rem);color:var(--accent)}
+#pp .pp-divider{text-align:center;color:var(--accent2);letter-spacing:.5em;margin:0}
+
+/* Promesas */
+#pp ul.pp-list{list-style:none;padding:0;margin:1.2rem 0 0}
+#pp ul.pp-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:0 0 .7rem}
+#pp ul.pp-list li::before{content:"♥ ";color:var(--accent)}
+
+/* Foto y cita */
+#pp .pp-photo{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 1.3rem;border-radius:18px;border:5px solid var(--card);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+#pp .pp-quote{border-left:3px solid var(--accent2);padding-left:1rem;font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--muted)}
+
+/* Cierre y botones (apilados en móvil, fáciles de tocar) */
+#pp .pp-final{text-align:center}
+#pp .pp-final h2{font-size:clamp(1.6rem,7vw,2rem)}
+#pp .pp-btns{display:flex;flex-direction:column;align-items:center;gap:.8rem;margin-top:1.5rem}
+#pp button{
+  font:inherit;font-size:1.05rem;width:100%;max-width:360px;min-height:52px;
+  border-radius:999px;padding:.85rem 1.5rem;cursor:pointer;border:1.5px solid var(--accent);
+  transition:transform .2s;text-transform:none;letter-spacing:normal;box-shadow:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
 }
+#pp button:active{transform:scale(.97)}
+#pp .pp-yes{background:var(--accent);color:#fff}
+#pp .pp-maybe{background:transparent;color:var(--accent)}
+#pp #pp-resp{margin-top:1.6rem;min-height:4rem;font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;font-style:italic}
+#pp .pp-foot{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem 2.5rem}
 
-.login-container{
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(15px);
-    padding:40px;
-    border-radius:15px;
-    width:320px;
-    text-align:center;
-    box-shadow:0 0 25px rgba(0,0,0,0.4);
-    animation:fadeIn 1s ease;
+/* Corazones flotantes */
+.pp-float{position:fixed;bottom:-2rem;color:#c9566b;pointer-events:none;animation:pp-up 4s ease-in forwards;z-index:9999}
+@keyframes pp-up{to{transform:translateY(-110vh);opacity:0}}
+
+/* Pantallas muy pequeñas y pantallas grandes */
+@media (max-width:360px){
+  #pp section{padding:1.8rem 1rem}
+  #pp .pp-hero{padding:2rem 1rem}
 }
-
-h2{
-    color:white;
-    margin-bottom:25px;
+@media (min-width:700px){
+  #pp .pp-btns{flex-direction:row;justify-content:center}
+  #pp button{width:auto;min-width:200px}
 }
-
-input{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    margin-bottom:15px;
-    outline:none;
-    background:rgba(255,255,255,0.1);
-    color:white;
-    font-size:15px;
+@media (prefers-reduced-motion:reduce){
+  #pp .pp-heart{animation:none}
+  #pp .pp-reveal{opacity:1;transform:none;transition:none}
 }
-
-input::placeholder{
-    color:#ccc;
-}
-
-button{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    background:#4facfe;
-    background: linear-gradient(to right, #4facfe, #00f2fe);
-    color:white;
-    font-size:16px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-button:hover{
-    transform:scale(1.05);
-}
-
-#error{
-    margin-top:10px;
-    color:#ff6b6b;
-    font-size:14px;
-}
-
-@keyframes fadeIn{
-    from{opacity:0; transform:translateY(20px);}
-    to{opacity:1; transform:translateY(0);}
-}
-
 </style>
-</head>
 
-<body>
+<div id="pp">
 
-<div class="login-container">
-    <h2>🔒 Zona privada</h2>
-    <input type="email" id="email" placeholder="Correo">
-<input type="password" id="password" placeholder="Contraseña">
-    <button onclick="login()">Entrar</button>
-    <p id="error"></p>
+  <!-- PORTADA -->
+  <header class="pp-hero">
+    <div class="pp-heart">♥</div>
+    <!-- EDITA: pon su nombre o apodo cariñoso -->
+    <h1>Perdóname, [SU NOMBRE]</h1>
+    <!-- EDITA: frase corta de introducción -->
+    <p>Hice esta página porque hay cosas que quiero decirte con calma y desde el corazón.</p>
+    <a class="pp-down" href="#pp-carta">Leer ↓</a>
+  </header>
+
+  <!-- 1. LA DISCULPA -->
+  <section id="pp-carta" class="pp-reveal">
+    <h2>Lo siento</h2>
+    <!-- EDITA: sé específico/a. Di exactamente qué hiciste mal, sin excusas ni "pero..." -->
+    <p>Sé que te lastimé cuando [LO QUE PASÓ]. No quiero buscar excusas: no estuvo bien, y tú no merecías sentirte así.</p>
+    <!-- EDITA: cómo crees que ella se sintió -->
+    <p>Me he puesto a pensar en cómo debiste sentirte: [CÓMO SE SINTIÓ, por ejemplo "ignorada", "sola", "poco valorada"]. Y me duele haber sido la causa.</p>
+  </section>
+
+  <p class="pp-divider">· · ·</p>
+
+  <!-- 2. UN RECUERDO (opcional) -->
+  <section class="pp-reveal">
+    <h2>Lo que más valoro de ti</h2>
+    <!-- EDITA (opcional): sube una foto a la biblioteca de medios de WordPress,
+         copia su URL y pégala en src. Si no quieres foto, borra la línea <img ...> completa. -->
+    <img class="pp-photo" src="https://TU-SITIO.com/wp-content/uploads/foto.jpg" alt="Nosotros">
+    <!-- EDITA: un recuerdo especial o algo que admires de ella -->
+    <p class="pp-quote">[UN RECUERDO ESPECIAL, por ejemplo: "Todavía me acuerdo de nuestro primer viaje, cuando nos reímos hasta que nos dolió la panza."]</p>
+    <p>Tú me haces mejor persona, y no quiero que lo que pasó te haga dudar de lo mucho que significas para mí.</p>
+  </section>
+
+  <p class="pp-divider">· · ·</p>
+
+  <!-- 3. LO QUE APRENDISTE -->
+  <section class="pp-reveal">
+    <h2>Lo que aprendí</h2>
+    <!-- EDITA: qué entendiste de tu error y qué vas a cambiar -->
+    <p>Entendí que [LO QUE APRENDISTE, por ejemplo "a veces me quedo callado cuando debería escuchar"]. Quiero aprender a ser mejor para ti, sobre todo cuando es difícil.</p>
+  </section>
+
+  <p class="pp-divider">· · ·</p>
+
+  <!-- 4. PROMESAS -->
+  <section class="pp-reveal">
+    <h2>Lo que te prometo</h2>
+    <ul class="pp-list">
+      <!-- EDITA: cambia, borra o añade <li>...</li>. Que sean promesas reales y concretas -->
+      <li>Escucharte de verdad, sin interrumpir ni ponerme a la defensiva.</li>
+      <li>Hablar las cosas a tiempo, en lugar de dejar que se hagan grandes.</li>
+      <li>Cuidar tus sentimientos tanto como los míos.</li>
+      <li>Darte el espacio que necesites, sin presionarte.</li>
+    </ul>
+  </section>
+
+  <p class="pp-divider">· · ·</p>
+
+  <!-- 5. CIERRE -->
+  <section class="pp-reveal pp-final">
+    <h2>¿Me das otra oportunidad?</h2>
+    <p>No te pido que olvides de un día para otro. Solo que me dejes demostrarte, con hechos, cuánto te quiero.</p>
+    <div class="pp-btns">
+      <button class="pp-yes" id="pp-yes">Sí, hablemos 💕</button>
+      <button class="pp-maybe" id="pp-maybe">Necesito tiempo</button>
+    </div>
+    <div id="pp-resp" aria-live="polite"></div>
+  </section>
+
+  <!-- EDITA: firma final con tu nombre -->
+  <div class="pp-foot">Con todo mi cariño, [TU NOMBRE] ♥</div>
 </div>
 
-<script type="module">
+<script>
+(function(){
+  /* EDITA: mensajes que aparecen al responder ella */
+  var MSG_SI = 'Gracias, mi vida. Prometo no desperdiciar esta oportunidad. Te quiero muchísimo. ♥';
+  var MSG_TIEMPO = 'Lo entiendo y lo respeto. Tómate el tiempo que necesites; aquí estaré, esperándote con cariño. ♥';
 
-// IMPORTAR FIREBASE
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+  var els = document.querySelectorAll('#pp .pp-reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('pp-on'); io.unobserve(e.target); } });
+    },{threshold:.1});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('pp-on'); }); }
 
-
-// PEGA AQUÍ TU CONFIG DE FIREBASE
-const firebaseConfig = {
-  apiKey: "AIzaSyD5PZCc1n1XBEUjd674S6IRGdXL3iP1pxo",
-  authDomain: "mc1407-d7cbc.firebaseapp.com",
-  projectId: "TU ID",
-  storageBucket: "TU STORAGE",
-  messagingSenderId: "TU SENDER",
-  appId: "TU APP ID"
-};
-
-
-// INICIAR FIREBASE
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-
-
-// SI YA ESTÁ LOGUEADO
-onAuthStateChanged(auth, (user) => {
-    if(user){
-        window.location.href = "inicio.html";
+  var resp = document.getElementById('pp-resp');
+  function hearts(){
+    for(var i=0;i<16;i++){
+      var h = document.createElement('div');
+      h.className = 'pp-float';
+      h.textContent = '♥';
+      h.style.left = Math.random()*92 + 'vw';
+      h.style.animationDelay = (Math.random()*1.5) + 's';
+      h.style.fontSize = (1 + Math.random()*1.4) + 'rem';
+      document.body.appendChild(h);
+      setTimeout(function(x){ x.remove(); }, 6000, h);
     }
-});
-
-
-// FUNCIÓN LOGIN
-window.login = function(){
-
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
-
-    signInWithEmailAndPassword(auth, email, password)
-        .then(() => {
-            window.location.href = "inicio.html";
-        })
-        .catch(() => {
-            document.getElementById("error").textContent = "Datos incorrectos";
-        });
-}
-
+  }
+  document.getElementById('pp-yes').addEventListener('click', function(){ resp.textContent = MSG_SI; hearts(); });
+  document.getElementById('pp-maybe').addEventListener('click', function(){ resp.textContent = MSG_TIEMPO; });
+})();
 </script>
-
-</body>
-</html>
-

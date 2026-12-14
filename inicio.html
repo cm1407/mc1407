@@ -5,40 +5,79 @@
 -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Lato:wght@300;400&display=swap');
+
 /* EDITA: cambia estos colores si quieres otro estilo (accent = color principal) */
-#pp{--bg:#fdf3f0;--card:#fffaf8;--ink:#4a2c2f;--muted:#8a6a6c;--accent:#c9566b;--accent2:#e8a1ad;--line:#f0d5d3;
-  background:var(--bg);color:var(--ink);font-family:'Lato',Georgia,sans-serif;font-weight:300;line-height:1.8;font-size:18px;
-  width:100vw;position:relative;left:50%;margin-left:-50vw;box-sizing:border-box;overflow:hidden}
+#pp{
+  --bg:#fdf3f0;--card:#fffaf8;--ink:#4a2c2f;--muted:#8a6a6c;--accent:#c9566b;--accent2:#e8a1ad;--line:#f0d5d3;
+  background:var(--bg);color:var(--ink);
+  font-family:'Lato',Georgia,sans-serif;font-weight:300;line-height:1.75;
+  font-size:clamp(16px,4.2vw,18px);
+  width:100vw;position:relative;left:50%;margin-left:-50vw;
+  box-sizing:border-box;overflow:hidden;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
 #pp *{box-sizing:border-box}
-#pp h1,#pp h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.25;margin:0 0 .6em;padding:0;color:inherit}
-#pp p{margin:0 0 1em;color:inherit;font-size:inherit}
-#pp .pp-hero{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.5rem}
-#pp .pp-heart{font-size:3rem;animation:pp-beat 1.8s infinite;color:var(--accent)}
+#pp h1,#pp h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.25;margin:0 0 .6em;padding:0;color:inherit;overflow-wrap:break-word}
+#pp p{margin:0 0 1em;color:inherit;font-size:inherit;overflow-wrap:break-word}
+
+/* Portada */
+#pp .pp-hero{min-height:85vh;min-height:85svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2.5rem 1.25rem}
+#pp .pp-heart{font-size:2.6rem;animation:pp-beat 1.8s infinite;color:var(--accent)}
 @keyframes pp-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
-#pp h1{font-size:clamp(2.2rem,8vw,3.6rem);font-style:italic}
-#pp .pp-hero p{color:var(--muted);max-width:30ch}
-#pp .pp-down{margin-top:1.5rem;color:var(--accent);text-decoration:none;font-size:.95rem;letter-spacing:.1em;text-transform:uppercase}
-#pp section{max-width:620px;margin:0 auto;padding:3rem 1.5rem}
+#pp h1{font-size:clamp(1.9rem,9vw,3.4rem);font-style:italic}
+#pp .pp-hero p{color:var(--muted);max-width:28ch}
+#pp .pp-down{display:inline-block;margin-top:1.2rem;padding:.8rem 1.2rem;color:var(--accent);text-decoration:none;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase}
+
+/* Secciones */
+#pp section{max-width:620px;margin:0 auto;padding:2.2rem 1.25rem}
 #pp .pp-reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease}
 #pp .pp-reveal.pp-on{opacity:1;transform:none}
-#pp h2{font-size:1.7rem;color:var(--accent)}
+#pp h2{font-size:clamp(1.4rem,6vw,1.7rem);color:var(--accent)}
 #pp .pp-divider{text-align:center;color:var(--accent2);letter-spacing:.5em;margin:0}
-#pp ul.pp-list{list-style:none;padding:0;margin:1.5rem 0 0}
-#pp ul.pp-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;margin:0 0 .8rem}
+
+/* Promesas */
+#pp ul.pp-list{list-style:none;padding:0;margin:1.2rem 0 0}
+#pp ul.pp-list li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin:0 0 .7rem}
 #pp ul.pp-list li::before{content:"♥ ";color:var(--accent)}
-#pp .pp-photo{display:block;max-width:100%;width:340px;margin:0 auto 1.5rem;border-radius:18px;border:6px solid var(--card);box-shadow:0 8px 24px rgba(0,0,0,.15)}
+
+/* Foto y cita */
+#pp .pp-photo{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 1.3rem;border-radius:18px;border:5px solid var(--card);box-shadow:0 8px 24px rgba(0,0,0,.15)}
 #pp .pp-quote{border-left:3px solid var(--accent2);padding-left:1rem;font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--muted)}
+
+/* Cierre y botones (apilados en móvil, fáciles de tocar) */
 #pp .pp-final{text-align:center}
-#pp .pp-final h2{font-size:2rem}
-#pp .pp-btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.8rem}
-#pp button{font:inherit;font-size:1rem;border-radius:999px;padding:.85rem 1.7rem;cursor:pointer;border:1.5px solid var(--accent);transition:transform .2s;text-transform:none;letter-spacing:normal;box-shadow:none}
-#pp button:active{transform:scale(.96)}
+#pp .pp-final h2{font-size:clamp(1.6rem,7vw,2rem)}
+#pp .pp-btns{display:flex;flex-direction:column;align-items:center;gap:.8rem;margin-top:1.5rem}
+#pp button{
+  font:inherit;font-size:1.05rem;width:100%;max-width:360px;min-height:52px;
+  border-radius:999px;padding:.85rem 1.5rem;cursor:pointer;border:1.5px solid var(--accent);
+  transition:transform .2s;text-transform:none;letter-spacing:normal;box-shadow:none;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+#pp button:active{transform:scale(.97)}
 #pp .pp-yes{background:var(--accent);color:#fff}
 #pp .pp-maybe{background:transparent;color:var(--accent)}
-#pp #pp-resp{margin-top:2rem;min-height:4rem;font-family:'Playfair Display',Georgia,serif;font-size:1.3rem;font-style:italic}
-#pp .pp-foot{text-align:center;color:var(--muted);font-size:.85rem;padding:2rem 1rem 3rem}
+#pp #pp-resp{margin-top:1.6rem;min-height:4rem;font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;font-style:italic}
+#pp .pp-foot{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem 2.5rem}
+
+/* Corazones flotantes */
 .pp-float{position:fixed;bottom:-2rem;color:#c9566b;pointer-events:none;animation:pp-up 4s ease-in forwards;z-index:9999}
 @keyframes pp-up{to{transform:translateY(-110vh);opacity:0}}
+
+/* Pantallas muy pequeñas y pantallas grandes */
+@media (max-width:360px){
+  #pp section{padding:1.8rem 1rem}
+  #pp .pp-hero{padding:2rem 1rem}
+}
+@media (min-width:700px){
+  #pp .pp-btns{flex-direction:row;justify-content:center}
+  #pp button{width:auto;min-width:200px}
+}
+@media (prefers-reduced-motion:reduce){
+  #pp .pp-heart{animation:none}
+  #pp .pp-reveal{opacity:1;transform:none;transition:none}
+}
 </style>
 
 <div id="pp">
@@ -50,7 +89,7 @@
     <h1>Perdóname, [SU NOMBRE]</h1>
     <!-- EDITA: frase corta de introducción -->
     <p>Hice esta página porque hay cosas que quiero decirte con calma y desde el corazón.</p>
-    <a class="pp-down" href="#pp-carta">Leer →</a>
+    <a class="pp-down" href="#pp-carta">Leer ↓</a>
   </header>
 
   <!-- 1. LA DISCULPA -->
@@ -125,19 +164,19 @@
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('pp-on'); io.unobserve(e.target); } });
-    },{threshold:.15});
+    },{threshold:.1});
     els.forEach(function(el){ io.observe(el); });
   } else { els.forEach(function(el){ el.classList.add('pp-on'); }); }
 
   var resp = document.getElementById('pp-resp');
   function hearts(){
-    for(var i=0;i<18;i++){
+    for(var i=0;i<16;i++){
       var h = document.createElement('div');
       h.className = 'pp-float';
       h.textContent = '♥';
-      h.style.left = Math.random()*95 + 'vw';
+      h.style.left = Math.random()*92 + 'vw';
       h.style.animationDelay = (Math.random()*1.5) + 's';
-      h.style.fontSize = (1 + Math.random()*1.6) + 'rem';
+      h.style.fontSize = (1 + Math.random()*1.4) + 'rem';
       document.body.appendChild(h);
       setTimeout(function(x){ x.remove(); }, 6000, h);
     }
